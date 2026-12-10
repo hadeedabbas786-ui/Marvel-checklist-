@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Complete Marvel Watchlist (119+ Titles) — Road to Doomsday</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            marvel: {
+              bg: '#090c12',
+              card: '#111622',
+              cardHover: '#171f30',
+              border: '#1f293d',
+              red: '#e23636',
+              gold: '#f59e0b',
+              emerald: '#10b981',
+              purple: '#a855f7',
+              cyan: '#06b6d4'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-marvel-bg text-slate-100 font-sans antialiased min-h-screen selection:bg-marvel-red selection:text-white pb-20">
+
+  <!-- Sticky Top Cinema Dashboard -->
+  <header class="sticky top-0 z-30 bg-marvel-bg/95 backdrop-blur-md border-b border-marvel-border shadow-2xl">
+    <div class="max-w-4xl mx-auto px-4 py-4 sm:px-6">
+      
+      <!-- Top Title & Action Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded bg-marvel-red/20 text-marvel-red border border-marvel-red/40">
+              Ultimate Multiverse Watchlist
+            </span>
+            <span id="header-count-badge" class="text-[11px] text-slate-400 font-medium">Notebook #1–#70 + Legacy &amp; Future</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
+            Complete Marvel Watchlist
+          </h1>
+        </div>
+
+        <!-- Action Controls (Add Custom + Reset Inline Safe Confirmation) -->
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+          <div id="default-actions" class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="toggleCustomForm()"
+              class="px-3 py-1.5 text-xs font-bold rounded-lg bg-marvel-red hover:bg-red-500 text-white shadow-sm shadow-marvel-red/30 transition cursor-pointer"
+            >
+              + Add Custom Title
+            </button>
+            <button
+              type="button"
+              onclick="openConfirm('defaults')"
+              title="Restore green-highlighted items (#1–#27)"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/60 transition cursor-pointer"
+            >
+              Reset to Notebook (#1–27)
+            </button>
+            <button
+              type="button"
+              onclick="openConfirm('clear')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800/80 hover:bg-red-950/60 text-slate-300 hover:text-red-300 border border-slate-700 hover:border-red-800/70 transition cursor-pointer"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <div id="confirm-bar" class="hidden items-center gap-1.5 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg shadow-lg">
+            <span id="confirm-label" class="text-xs text-slate-200 font-medium">Are you sure?</span>
+            <button
+              type="button"
+              onclick="executeConfirm()"
+              class="px-2.5 py-0.5 text-xs font-bold rounded bg-marvel-red hover:bg-red-500 text-white transition cursor-pointer"
+            >
+              Confirm
+            </button>
+            <button
+              type="button"
+              onclick="closeConfirm()"
+              class="px-2 py-0.5 text-xs font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline "+ Add Custom Title" Panel -->
+      <form
+        id="custom-title-form"
+        onsubmit="handleAddCustomTitle(event)"
+        class="hidden mb-3.5 p-3 rounded-xl bg-marvel-card border border-slate-700/80 shadow-inner"
+      >
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-white uppercase tracking-wider">Add Custom Movie, Series, or Special</span>
+          <button type="button" onclick="toggleCustomForm(false)" class="text-xs text-slate-400 hover:text-white cursor-pointer">✕ Close</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input
+            id="custom-name-input"
+            type="text"
+            required
+            placeholder="Title (e.g. Agents of S.H.I.E.L.D. S1)"
+            class="sm:col-span-5 px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 focus:border-slate-500 focus:outline-none rounded-lg text-white placeholder-slate-500"
+          />
+          <input
+            id="custom-date-input"
+            type="text"
+            placeholder="Year / Date (e.g. 2013)"
+            class="sm:col-span-3 px-3 py-1.5 text-xs bg-slate-900 border border-slate-700 focus:border-slate-500 focus:outline-none rounded-lg text-white placeholder-slate-500"
+          />
+          <select
+            id="custom-tag-input"
+            class="sm:col-span-2 px-2.5 py-1.5 text-xs bg-slate-900 border border-slate-700 focus:border-slate-500 focus:outline-none rounded-lg text-slate-200"
+          >
+            <option value="custom">Custom Entry</option>
+            <option value="essential">Doomsday Essential</option>
+            <option value="helpful">Helpful Context</option>
+            <option value="skippable">Skippable / Bonus</option>
+          </select>
+          <button
+            type="submit"
+            class="sm:col-span-2 px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
+          >
+            Add
+          </button>
+        </div>
+      </form>
+
+      <!-- Triple Progress Bars -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3.5">
+        <!-- Overall Watch Progress -->
+        <div class="bg-marvel-card border border-marvel-border rounded-xl p-2.5">
+          <div class="flex justify-between items-center text-[11px] font-semibold mb-1.5">
+            <span class="text-slate-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-marvel-red inline-block"></span>
+              Overall Progress
+            </span>
+            <span id="overall-counter" class="text-white font-bold">27 / 119 (23%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
+            <div
+              id="overall-bar"
+              class="h-full bg-gradient-to-r from-marvel-red via-orange-500 to-amber-400 rounded-full transition-all duration-500 ease-out"
+              style="width: 23%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Notebook Progress (#1-70) -->
+        <div class="bg-marvel-card border border-amber-500/25 rounded-xl p-2.5">
+          <div class="flex justify-between items-center text-[11px] font-semibold mb-1.5">
+            <span class="text-amber-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+              Notebook (#1–#70)
+            </span>
+            <span id="notebook-counter" class="text-amber-200 font-bold">27 / 70 (39%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
+            <div
+              id="notebook-bar"
+              class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-500 ease-out"
+              style="width: 39%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Avengers: Doomsday Readiness -->
+        <div class="bg-marvel-card border border-emerald-500/25 rounded-xl p-2.5">
+          <div class="flex justify-between items-center text-[11px] font-semibold mb-1.5">
+            <span class="text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+              Doomsday Readiness
+            </span>
+            <span id="essential-counter" class="text-emerald-300 font-bold">0 / 17 Essentials</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
+            <div
+              id="essential-bar"
+              class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500 ease-out"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Filter Controls + Expand/Collapse -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <!-- Quick Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter Marvel titles">
+          <button
+            type="button"
+            data-filter="all"
+            onclick="setFilter('all')"
+            class="filter-btn px-2.5 py-1 text-xs font-bold rounded-lg transition cursor-pointer bg-slate-700 text-white shadow-sm"
+          >
+            All (119)
+          </button>
+          <button
+            type="button"
+            data-filter="unwatched"
+            onclick="setFilter('unwatched')"
+            class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-slate-400 hover:text-white border border-marvel-border"
+          >
+            Unwatched (92)
+          </button>
+          <button
+            type="button"
+            data-filter="watched"
+            onclick="setFilter('watched')"
+            class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-slate-400 hover:text-white border border-marvel-border"
+          >
+            Watched (27)
+          </button>
+          <button
+            type="button"
+            data-filter="notebook"
+            onclick="setFilter('notebook')"
+            class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-amber-300 hover:text-amber-200 border border-amber-500/30"
+          >
+            Notebook #1–70
+          </button>
+          <button
+            type="button"
+            data-filter="essentials"
+            onclick="setFilter('essentials')"
+            class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-emerald-400 hover:text-emerald-300 border border-emerald-500/30"
+          >
+            Doomsday Essentials
+          </button>
+          <button
+            type="button"
+            data-filter="legacy"
+            onclick="setFilter('legacy')"
+            class="filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-purple-300 hover:text-purple-200 border border-purple-500/30"
+          >
+            Legacy Multiverse
+          </button>
+        </div>
+
+        <!-- Search Input + Expand/Collapse Buttons -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 sm:w-56">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search title, year, hero, tag..."
+              oninput="handleSearch(this.value)"
+              class="w-full pl-9 pr-7 py-1 text-xs bg-marvel-card border border-marvel-border focus:border-slate-500 focus:outline-none rounded-lg text-slate-100 placeholder-slate-500 transition"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              onclick="clearSearch()"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold cursor-pointer"
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onclick="expandAllPhases()"
+              title="Expand all sections"
+              class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-marvel-card hover:bg-slate-800 text-slate-300 border border-marvel-border transition cursor-pointer"
+            >
+              Expand All
+            </button>
+            <button
+              type="button"
+              onclick="collapseAllPhases()"
+              title="Collapse all sections"
+              class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-marvel-card hover:bg-slate-800 text-slate-300 border border-marvel-border transition cursor-pointer"
+            >
+              Collapse All
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- Celebratory Doomsday Readiness Banner -->
+    <div
+      id="doomsday-ready-banner"
+      class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-emerald-950/90 border border-emerald-500/50 shadow-xl shadow-emerald-950/30"
+    >
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0 text-emerald-300">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-emerald-300">
+            All Doomsday Essentials Complete!
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/80 mt-0.5">
+            You have watched every essential MCU &amp; Multiverse Legacy entry leading into Entry #68: <em>Avengers: Doomsday</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phases Container -->
+    <div id="phases-container" class="space-y-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-14 px-4 rounded-2xl bg-marvel-card border border-marvel-border">
+      <p class="text-slate-200 font-bold text-base">No MCU titles match your current filter or search.</p>
+      <p class="text-slate-400 text-xs mt-1">Try clearing your search or switching back to "All".</p>
+    </div>
+
+  </main>
+
+  <script>
+    // Ultimate Complete Marvel Watchlist: 70 Notebook Entries + 49 Legacy, Future, One-Shots & Defenders Entries
+    const BASE_SECTIONS = [
+      {
+        id: "phase-1",
+        category: "notebook",
+        saga: "The Infinity Saga • Notebook #1–#6",
+        title: "1. Phase One (2008–2012)",
+        items: [
+          { id: 1, badge: "#1", date: "May 2, 2008", title: "Iron Man", tag: null, keywords: "tony stark robert downey jr" },
+          { id: 2, badge: "#2", date: "June 13, 2008", title: "The Incredible Hulk", tag: null, keywords: "bruce banner edward norton" },
+          { id: 3, badge: "#3", date: "May 7, 2010", title: "Iron Man 2", tag: null, keywords: "tony stark black widow war machine" },
+          { id: 4, badge: "#4", date: "May 6, 2011", title: "Thor", tag: null, keywords: "odinson loki asgard" },
+          { id: 5, badge: "#5", date: "July 22, 2011", title: "Captain America: The First Avenger", tag: null, keywords: "steve rogers bucky barnes" },
+          { id: 6, badge: "#6", date: "May 4, 2012", title: "The Avengers", tag: null, keywords: "loki chitauri team up" }
+        ]
+      },
+      {
+        id: "phase-2",
+        category: "notebook",
+        saga: "The Infinity Saga • Notebook #7–#12",
+        title: "2. Phase Two (2013–2015)",
+        items: [
+          { id: 7, badge: "#7", date: "May 3, 2013", title: "Iron Man 3", tag: null, keywords: "tony stark mandarin" },
+          { id: 8, badge: "#8", date: "November 8, 2013", title: "Thor: The Dark World", tag: null, keywords: "loki jane foster reality stone" },
+          { id: 9, badge: "#9", date: "April 4, 2014", title: "Captain America: The Winter Soldier", tag: null, keywords: "steve rogers bucky barnes sam wilson" },
+          { id: 10, badge: "#10", date: "August 1, 2014", title: "Guardians of the Galaxy", tag: null, keywords: "star-lord gamora rocket groot drax" },
+          { id: 11, badge: "#11", date: "May 1, 2015", title: "Avengers: Age of Ultron", tag: null, keywords: "wanda maximoff vision ultron" },
+          { id: 12, badge: "#12", date: "July 17, 2015", title: "Ant-Man", tag: null, keywords: "scott lang hank pym" }
+        ]
+      },
+      {
+        id: "phase-3",
+        category: "notebook",
+        saga: "The Infinity Saga • Notebook #13–#23",
+        title: "3. Phase Three (2016–2019)",
+        items: [
+          { id: 13, badge: "#13", date: "May 6, 2016", title: "Captain America: Civil War", tag: null, keywords: "peter parker spider-man black panther" },
+          { id: 14, badge: "#14", date: "November 4, 2016", title: "Doctor Strange", tag: null, keywords: "stephen strange wong time stone" },
+          { id: 15, badge: "#15", date: "May 5, 2017", title: "Guardians of the Galaxy Vol. 2", tag: null, keywords: "ego mantis nebula" },
+          { id: 16, badge: "#16", date: "July 7, 2017", title: "Spider-Man: Homecoming", tag: null, keywords: "peter parker vulture tony stark" },
+          { id: 17, badge: "#17", date: "November 3, 2017", title: "Thor: Ragnarok", tag: null, keywords: "loki hulk valkyrie hela" },
+          { id: 18, badge: "#18", date: "February 16, 2018", title: "Black Panther", tag: null, keywords: "tchalla shuri wakanda killmonger" },
+          { id: 19, badge: "#19", date: "April 27, 2018", title: "Avengers: Infinity War", tag: null, keywords: "thanos snap infinity stones" },
+          { id: 20, badge: "#20", date: "July 6, 2018", title: "Ant-Man and the Wasp", tag: null, keywords: "ghost ava starr quantum realm" },
+          { id: 21, badge: "#21", date: "March 8, 2019", title: "Captain Marvel", tag: null, keywords: "carol danvers monica rambeau nick fury" },
+          { id: 22, badge: "#22", date: "April 26, 2019", title: "Avengers: Endgame", tag: null, keywords: "time heist tony stark steve rogers" },
+          { id: 23, badge: "#23", date: "July 2, 2019", title: "Spider-Man: Far From Home", tag: null, keywords: "peter parker mysterio" }
+        ]
+      },
+      {
+        id: "phase-4",
+        category: "notebook",
+        saga: "The Multiverse Saga • Notebook #24–#41",
+        title: "4. Phase Four (2021–2022)",
+        items: [
+          { id: 24, badge: "#24", date: "January 15, 2021", title: "WandaVision (Series)", tag: null, keywords: "scarlet witch vision monica rambeau agatha" },
+          { id: 25, badge: "#25", date: "March 19, 2021", title: "The Falcon and the Winter Soldier (Series)", tag: null, keywords: "sam wilson bucky barnes john walker us agent" },
+          { id: 26, badge: "#26", date: "June 9, 2021 – July 9, 2021", title: "Loki (Season 1)", tag: null, note: "Notebook entries #26 & #27 (Premiere & Finale)", keywords: "tva sylvie mobius kang" },
+          { id: 27, badge: "#27", date: "July 9, 2021", title: "Black Widow", tag: null, keywords: "natasha romanoff yelena belova red guardian taskmaster" },
+          { id: 28, badge: "#28", date: "August 11, 2021", title: "What If...? (Season 1)", tag: "skippable", keywords: "watcher captain carter animated" },
+          { id: 29, badge: "#29", date: "September 3, 2021", title: "Shang-Chi and the Legend of the Ten Rings", tag: "helpful", keywords: "shang-chi wenwu ten rings" },
+          { id: 30, badge: "#30", date: "November 5, 2021", title: "Eternals", tag: "skippable", keywords: "ikaris sersi celestials tiamut" },
+          { id: 31, badge: "#31", date: "November 24, 2021", title: "Hawkeye (Series)", tag: "skippable", keywords: "clint barton kate bishop yelena" },
+          { id: 32, badge: "#32", date: "December 17, 2021", title: "Spider-Man: No Way Home", tag: "essential", keywords: "tobey maguire andrew garfield peter parker multiverse" },
+          { id: 33, badge: "#33", date: "March 30, 2022", title: "Moon Knight (Series)", tag: "skippable", keywords: "marc spector steven grant khonshu" },
+          { id: 34, badge: "#34", date: "May 6, 2022", title: "Doctor Strange in the Multiverse of Madness", tag: "essential", keywords: "wanda maximoff america chavez illuminati incursions" },
+          { id: 35, badge: "#35", date: "June 8, 2022", title: "Ms. Marvel (Series)", tag: "skippable", keywords: "kamala khan mutant" },
+          { id: 36, badge: "#36", date: "July 8, 2022", title: "Thor: Love and Thunder", tag: "skippable", keywords: "gorr jane foster" },
+          { id: 37, badge: "#37", date: "August 10, 2022", title: "I Am Groot (Season 1)", tag: "skippable", keywords: "shorts baby groot" },
+          { id: 38, badge: "#38", date: "August 18, 2022", title: "She-Hulk: Attorney at Law (Series)", tag: "skippable", keywords: "jennifer walters daredevil" },
+          { id: 39, badge: "#39", date: "October 7, 2022", title: "Werewolf by Night (Special Presentation)", tag: "skippable", keywords: "jack russell elsa bloodstone man-thing" },
+          { id: 40, badge: "#40", date: "November 11, 2022", title: "Black Panther: Wakanda Forever", tag: "helpful", keywords: "shuri namor mbaku riri williams" },
+          { id: 41, badge: "#41", date: "November 25, 2022", title: "The Guardians of the Galaxy Holiday Special (Special Presentation)", tag: "skippable", keywords: "mantis drax kevin bacon" }
+        ]
+      },
+      {
+        id: "phase-5",
+        category: "notebook",
+        saga: "The Multiverse Saga • Notebook #42–#58",
+        title: "5. Phase Five (2023–2025)",
+        items: [
+          { id: 42, badge: "#42", date: "February 17, 2023", title: "Ant-Man and the Wasp: Quantumania", tag: "helpful", keywords: "scott lang quantum realm kang" },
+          { id: 43, badge: "#43", date: "May 5, 2023", title: "Guardians of the Galaxy Vol. 3", tag: "skippable", keywords: "rocket high evolutionary" },
+          { id: 44, badge: "#44", date: "June 21, 2023", title: "Secret Invasion (Series)", tag: "skippable", keywords: "nick fury skrulls" },
+          { id: 45, badge: "#45", date: "September 6, 2023", title: "I Am Groot (Season 2)", tag: "skippable", keywords: "shorts" },
+          { id: 46, badge: "#46", date: "October 5, 2023", title: "Loki (Season 2)", tag: "essential", keywords: "god of stories multiverse tree tva" },
+          { id: 47, badge: "#47", date: "November 10, 2023", title: "The Marvels", tag: "helpful", keywords: "monica rambeau beast x-men incursion" },
+          { id: 48, badge: "#48", date: "December 22, 2023", title: "What If...? (Season 2)", tag: "skippable", keywords: "kahhori animated" },
+          { id: 49, badge: "#49", date: "January 9, 2024", title: "Echo (Series)", tag: "skippable", keywords: "maya lopez kingpin" },
+          { id: 50, badge: "#50", date: "March 20, 2024", title: "X-Men '97 (Season 1)", tag: "skippable", keywords: "cyclops magneto storm rogue gambit animated" },
+          { id: 51, badge: "#51", date: "July 26, 2024", title: "Deadpool & Wolverine", tag: "essential", keywords: "wade wilson logan tva anchor being void" },
+          { id: 52, badge: "#52", date: "September 18, 2024", title: "Agatha All Along (Series)", tag: "helpful", keywords: "agatha harkness billy maximoff wiccan" },
+          { id: 53, badge: "#53", date: "December 2024", title: "What If...? (Season 3)", tag: "skippable", keywords: "animated" },
+          { id: 54, badge: "#54", date: "February 14, 2025", title: "Captain America: Brave New World", tag: "essential", keywords: "sam wilson red hulk ross new avengers" },
+          { id: 55, badge: "#55", date: "March 2025", title: "Your Friendly Neighborhood Spider-Man (Season 1)", tag: "skippable", keywords: "peter parker norman osborn animated" },
+          { id: 56, badge: "#56", date: "March 2025", title: "Daredevil: Born Again (Season 1)", tag: "skippable", keywords: "matt murdock kingpin punisher" },
+          { id: 57, badge: "#57", date: "May 2, 2025", title: "Thunderbolts*", tag: "essential", keywords: "new avengers yelena bucky sentry bob red guardian" },
+          { id: 58, badge: "#58", date: "Late 2025", title: "Ironheart (Series)", tag: "skippable", keywords: "riri williams the hood" }
+        ]
+      },
+      {
+        id: "phase-6",
+        category: "notebook",
+        saga: "The Multiverse Saga • Notebook #59–#70",
+        title: "6. Phase Six (2025–2027)",
+        items: [
+          { id: 59, badge: "#59", date: "July 25, 2025", title: "The Fantastic Four: First Steps", tag: "essential", keywords: "reed richards sue storm johnny ben grimm galactus doctor doom" },
+          { id: 60, badge: "#60", date: "August 1, 2025", title: "Eyes of Wakanda (Series)", tag: "skippable", keywords: "wakanda animated" },
+          { id: 61, badge: "#61", date: "September 24, 2025", title: "Marvel Zombies (Series)", tag: "skippable", keywords: "animated" },
+          { id: 62, badge: "#62", date: "January 27, 2026", title: "Wonder Man (Series)", tag: "skippable", keywords: "simon williams trevor slattery" },
+          { id: 63, badge: "#63", date: "March 24, 2026", title: "Daredevil: Born Again (Season 2)", tag: "skippable", keywords: "matt murdock kingpin" },
+          { id: 64, badge: "#64", date: "May 2026", title: "The Punisher: One Last Kill (Special Presentation)", tag: "skippable", keywords: "frank castle" },
+          { id: 65, badge: "#65", date: "July 31, 2026", title: "Spider-Man: Brand New Day", tag: "helpful", keywords: "peter parker tom holland" },
+          { id: 66, badge: "#66", date: "October 14, 2026", title: "VisionQuest (Series)", tag: "essential", keywords: "white vision tommy maximoff ultron doctor doom" },
+          { id: 67, badge: "#67", date: "Late 2026", title: "Your Friendly Neighborhood Spider-Man (Season 2)", tag: "skippable", keywords: "animated" },
+          { id: 68, badge: "#68", date: "December 18, 2026", title: "Avengers: Doomsday", tag: "target", keywords: "doctor doom robert downey jr russo brothers" },
+          { id: 69, badge: "#69", date: "March 2027", title: "Daredevil: Born Again (Season 3)", tag: "skippable", keywords: "matt murdock" },
+          { id: 70, badge: "#70", date: "December 17, 2027", title: "Avengers: Secret Wars", tag: "finale", keywords: "battleworld multiverse finale" }
+        ]
+      },
+      {
+        id: "phase-7",
+        category: "future",
+        saga: "Beyond Secret Wars • Future Slate",
+        title: "7. Phase Seven & Future Slate (2027–2028+)",
+        items: [
+          { id: "f1", badge: "P7", date: "2026 / 2027", title: "Avengers: Endgame Encore (Doomsday Preview)", tag: "helpful", note: "Theatrical re-release / Doomsday prologue tie-in", keywords: "doomsday preview encore" },
+          { id: "f2", badge: "P7", date: "2027", title: "X-Men '97 (Season 2)", tag: "skippable", keywords: "mutants apocalypse animated" },
+          { id: "f3", badge: "P7", date: "2027 / 2028", title: "Your Friendly Neighborhood Spider-Man (Season 3)", tag: "skippable", keywords: "peter parker animated" },
+          { id: "f4", badge: "P7", date: "2028", title: "X-Men '97 (Season 3)", tag: "skippable", keywords: "mutants animated" },
+          { id: "f5", badge: "P7", date: "May 5, 2028", title: "Untitled X-Men Film", tag: "helpful", keywords: "mutants mcu reboot" },
+          { id: "f6", badge: "P7", date: "July 28, 2028", title: "Ghost Rider", tag: "skippable", keywords: "johnny blaze spirits of vengeance" },
+          { id: "f7", badge: "P7", date: "December 15, 2028", title: "Black Panther III", tag: "skippable", keywords: "wakanda shuri" },
+          { id: "f8", badge: "P7", date: "TBA", title: "Blade", tag: "skippable", keywords: "mahershala ali daywalker" }
+        ]
+      },
+      {
+        id: "fox-xmen",
+        category: "legacy",
+        saga: "Multiverse Legacy • Earth-10005",
+        title: "8. Fox X-Men & Deadpool Universe",
+        items: [
+          { id: "x1", badge: "FOX", date: "July 14, 2000", title: "X-Men", tag: "essential", keywords: "professor x magneto wolverine cyclops storm mystique" },
+          { id: "x2", badge: "FOX", date: "May 2, 2003", title: "X2: X-Men United", tag: "essential", keywords: "nightcrawler stryker wolverine jean grey" },
+          { id: "x3", badge: "FOX", date: "May 26, 2006", title: "X-Men: The Last Stand", tag: "helpful", keywords: "dark phoenix beast kelsey grammer" },
+          { id: "x4", badge: "FOX", date: "May 1, 2009", title: "X-Men Origins: Wolverine", tag: "skippable", keywords: "logan sabretooth weapon xi" },
+          { id: "x5", badge: "FOX", date: "June 3, 2011", title: "X-Men: First Class", tag: "helpful", keywords: "charles xavier erik lehnsherr mystique" },
+          { id: "x6", badge: "FOX", date: "July 26, 2013", title: "The Wolverine", tag: "skippable", keywords: "logan japan silver samurai" },
+          { id: "x7", badge: "FOX", date: "May 23, 2014", title: "X-Men: Days of Future Past", tag: "essential", keywords: "sentinels timeline reset wolverine" },
+          { id: "x8", badge: "FOX", date: "February 12, 2016", title: "Deadpool", tag: "essential", keywords: "wade wilson colossus negasonic" },
+          { id: "x9", badge: "FOX", date: "March 3, 2017", title: "Logan", tag: "essential", keywords: "anchor being x-23 laura wolverine" },
+          { id: "x10", badge: "FOX", date: "May 18, 2018", title: "Deadpool 2", tag: "essential", keywords: "cable domino x-force" },
+          { id: "x11", badge: "FOX", date: "August 28, 2020", title: "The New Mutants", tag: "skippable", keywords: "magik illyana rasputin" }
+        ]
+      },
+      {
+        id: "sony-spiderverse",
+        category: "legacy",
+        saga: "Multiverse Legacy • Raimi, Webb & Spider-Verse",
+        title: "9. Sony Spider-Verse & Venom-Verse",
+        items: [
+          { id: "s1", badge: "SONY", date: "May 3, 2002", title: "Spider-Man", tag: "helpful", keywords: "tobey maguire green goblin norman osborn" },
+          { id: "s2", badge: "SONY", date: "June 30, 2004", title: "Spider-Man 2", tag: "helpful", keywords: "tobey maguire doc ock otto octavius" },
+          { id: "s3", badge: "SONY", date: "May 4, 2007", title: "Spider-Man 3", tag: "skippable", keywords: "tobey maguire sandman venom" },
+          { id: "s4", badge: "SONY", date: "July 3, 2012", title: "The Amazing Spider-Man", tag: "helpful", keywords: "andrew garfield lizard gwen stacy" },
+          { id: "s5", badge: "SONY", date: "May 2, 2014", title: "The Amazing Spider-Man 2", tag: "helpful", keywords: "andrew garfield electro" },
+          { id: "s6", badge: "SONY", date: "October 5, 2018", title: "Venom", tag: "skippable", keywords: "eddie brock tom hardy symbiote" },
+          { id: "s7", badge: "SONY", date: "December 14, 2018", title: "Spider-Man: Into the Spider-Verse", tag: "helpful", keywords: "miles morales peter b parker spider-gwen" },
+          { id: "s8", badge: "SONY", date: "October 1, 2021", title: "Venom: Let There Be Carnage", tag: "skippable", keywords: "eddie brock carnage" },
+          { id: "s9", badge: "SONY", date: "April 1, 2022", title: "Morbius", tag: "skippable", keywords: "michael morbius" },
+          { id: "s10", badge: "SONY", date: "June 2, 2023", title: "Spider-Man: Across the Spider-Verse", tag: "helpful", keywords: "miles morales miguel ohara spot canon events" },
+          { id: "s11", badge: "SONY", date: "February 14, 2024", title: "Madame Web", tag: "skippable", keywords: "cassandra webb" },
+          { id: "s12", badge: "SONY", date: "October 25, 2024", title: "Venom: The Last Dance", tag: "skippable", keywords: "eddie brock knull" },
+          { id: "s13", badge: "SONY", date: "December 13, 2024", title: "Kraven the Hunter", tag: "skippable", keywords: "sergei kravinoff" },
+          { id: "s14", badge: "SONY", date: "June 25, 2027", title: "Spider-Man: Beyond the Spider-Verse", tag: "helpful", keywords: "miles morales animated finale" }
+        ]
+      },
+      {
+        id: "oneshots-defenders",
+        category: "legacy",
+        saga: "MCU Side Stories & Street-Level Defenders",
+        title: "10. Marvel One-Shots & Defenders Saga",
+        items: [
+          { id: "d1", badge: "1-SHOT", date: "September 13, 2011", title: "The Consultant", tag: "skippable", keywords: "phil coulson abomination" },
+          { id: "d2", badge: "1-SHOT", date: "October 25, 2011", title: "A Funny Thing Happened on the Way to Thor's Hammer", tag: "skippable", keywords: "phil coulson" },
+          { id: "d3", badge: "1-SHOT", date: "September 25, 2012", title: "Item 47", tag: "skippable", keywords: "chitauri gun" },
+          { id: "d4", badge: "1-SHOT", date: "September 3, 2013", title: "Agent Carter", tag: "skippable", keywords: "peggy carter howard stark" },
+          { id: "d5", badge: "1-SHOT", date: "February 4, 2014", title: "All Hail the King", tag: "skippable", keywords: "trevor slattery mandarin" },
+          { id: "d6", badge: "DEF", date: "2015 – 2018", title: "Daredevil (Seasons 1–3)", tag: "helpful", keywords: "matt murdock wilson fisk kingpin bullseye" },
+          { id: "d7", badge: "DEF", date: "2015 – 2019", title: "Jessica Jones (Seasons 1–3)", tag: "skippable", keywords: "kilgrave" },
+          { id: "d8", badge: "DEF", date: "2016 – 2018", title: "Luke Cage (Seasons 1–2)", tag: "skippable", keywords: "harlem" },
+          { id: "d9", badge: "DEF", date: "2017 – 2018", title: "Iron Fist (Seasons 1–2)", tag: "skippable", keywords: "danny rand" },
+          { id: "d10", badge: "DEF", date: "August 18, 2017", title: "The Defenders (Limited Series)", tag: "skippable", keywords: "daredevil jessica jones luke cage iron fist" },
+          { id: "d11", badge: "DEF", date: "2017 – 2019", title: "The Punisher (Seasons 1–2)", tag: "skippable", keywords: "frank castle jon bernthal" }
+        ]
+      }
+    ];
+
+    const DEFAULT_WATCHED_IDS = Array.from({ length: 27 }, (_, idx) => idx + 1);
+
+    const STORAGE_KEY = "mcu_complete_70_checklist_v1";
+    const COLLAPSE_KEY = "mcu_complete_70_collapsed_v1";
+    const CUSTOM_ITEMS_KEY = "mcu_ultimate_custom_items_v1";
+
+    // Application State
+    let watchedSet = new Set(DEFAULT_WATCHED_IDS);
+    let collapsedPhases = new Set();
+    let customItems = [];
+    let currentFilter = "all";
+    let searchQuery = "";
+    let pendingConfirmAction = null;
+
+    // Combine base 10 sections with optional Custom section
+    function getAllSections() {
+      if (customItems.length === 0) return BASE_SECTIONS;
+      return [
+        ...BASE_SECTIONS,
+        {
+          id: "custom-user",
+          category: "custom",
+          saga: "User Added • Custom Watchlist",
+          title: "11. My Custom Additions",
+          items: customItems
+        }
+      ];
+    }
+
+    // Flatten all items across all sections
+    function getAllItems() {
+      return getAllSections().flatMap((sec) => sec.items);
+    }
+
+    // Load saved progress & custom items from localStorage (defaults to #1–#27 on first visit)
+    function loadState() {
+      try {
+        const savedWatched = localStorage.getItem(STORAGE_KEY);
+        if (savedWatched !== null) {
+          const parsed = JSON.parse(savedWatched);
+          if (Array.isArray(parsed)) {
+            watchedSet = new Set(parsed);
+          }
+        }
+        const savedCollapsed = localStorage.getItem(COLLAPSE_KEY);
+        if (savedCollapsed !== null) {
+          const parsedCollapsed = JSON.parse(savedCollapsed);
+          if (Array.isArray(parsedCollapsed)) {
+            collapsedPhases = new Set(parsedCollapsed);
+          }
+        }
+        const savedCustom = localStorage.getItem(CUSTOM_ITEMS_KEY);
+        if (savedCustom !== null) {
+          const parsedCustom = JSON.parse(savedCustom);
+          if (Array.isArray(parsedCustom)) {
+            customItems = parsedCustom;
+          }
+        }
+      } catch (e) {
+        console.warn("Unable to read localStorage:", e);
+      }
+    }
+
+    // Persist state in localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(watchedSet)));
+        localStorage.setItem(COLLAPSE_KEY, JSON.stringify(Array.from(collapsedPhases)));
+        localStorage.setItem(CUSTOM_ITEMS_KEY, JSON.stringify(customItems));
+      } catch (e) {
+        console.warn("Unable to save localStorage:", e);
+      }
+    }
+
+    // Toggle watched status of a title
+    function toggleItem(itemId) {
+      if (watchedSet.has(itemId)) {
+        watchedSet.delete(itemId);
+      } else {
+        watchedSet.add(itemId);
+      }
+      saveState();
+      renderApp();
+    }
+
+    // Custom Title Form Handlers
+    function toggleCustomForm(forceState) {
+      const form = document.getElementById("custom-title-form");
+      const shouldShow = typeof forceState === "boolean" ? forceState : form.classList.contains("hidden");
+      if (shouldShow) {
+        form.classList.remove("hidden");
+        document.getElementById("custom-name-input").focus();
+      } else {
+        form.classList.add("hidden");
+      }
+    }
+
+    function handleAddCustomTitle(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("custom-name-input");
+      const dateInput = document.getElementById("custom-date-input");
+      const tagInput = document.getElementById("custom-tag-input");
+
+      const title = nameInput.value.trim();
+      if (!title) return;
+
+      const date = dateInput.value.trim() || "Custom Entry";
+      const tagVal = tagInput.value === "custom" ? null : tagInput.value;
+
+      const newEntry = {
+        id: "custom_" + Date.now(),
+        badge: "USER",
+        date,
+        title,
+        tag: tagVal,
+        isCustom: true,
+        keywords: "custom user added"
+      };
+
+      customItems.push(newEntry);
+      collapsedPhases.delete("custom-user");
+      saveState();
+
+      nameInput.value = "";
+      dateInput.value = "";
+      tagInput.value = "custom";
+      toggleCustomForm(false);
+      renderApp();
+    }
+
+    function deleteCustomItem(event, itemId) {
+      event.preventDefault();
+      event.stopPropagation();
+      customItems = customItems.filter((item) => item.id !== itemId);
+      watchedSet.delete(itemId);
+      saveState();
+      renderApp();
+    }
+
+    // Collapse / Expand Handlers
+    function togglePhaseCollapse(phaseId) {
+      if (collapsedPhases.has(phaseId)) {
+        collapsedPhases.delete(phaseId);
+      } else {
+        collapsedPhases.add(phaseId);
+      }
+      saveState();
+      renderApp();
+    }
+
+    function expandAllPhases() {
+      collapsedPhases.clear();
+      saveState();
+      renderApp();
+    }
+
+    function collapseAllPhases() {
+      getAllSections().forEach((sec) => collapsedPhases.add(sec.id));
+      saveState();
+      renderApp();
+    }
+
+    // Filter switching
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const f = btn.dataset.filter;
+        const isActive = f === filter;
+        if (f === "essentials") {
+          btn.className = isActive
+            ? "filter-btn px-2.5 py-1 text-xs font-bold rounded-lg transition cursor-pointer bg-emerald-600 text-white shadow-sm"
+            : "filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-emerald-400 hover:text-emerald-300 border border-emerald-500/30";
+        } else if (f === "notebook") {
+          btn.className = isActive
+            ? "filter-btn px-2.5 py-1 text-xs font-bold rounded-lg transition cursor-pointer bg-amber-600 text-white shadow-sm"
+            : "filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-amber-300 hover:text-amber-200 border border-amber-500/30";
+        } else if (f === "legacy") {
+          btn.className = isActive
+            ? "filter-btn px-2.5 py-1 text-xs font-bold rounded-lg transition cursor-pointer bg-purple-600 text-white shadow-sm"
+            : "filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-purple-300 hover:text-purple-200 border border-purple-500/30";
+        } else {
+          btn.className = isActive
+            ? "filter-btn px-2.5 py-1 text-xs font-bold rounded-lg transition cursor-pointer bg-slate-700 text-white shadow-sm"
+            : "filter-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer bg-marvel-card text-slate-400 hover:text-white border border-marvel-border";
+        }
+      });
+      renderApp();
+    }
+
+    // Search handlers
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderApp();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      handleSearch("");
+    }
+
+    // Confirmation bar handlers (no window.confirm used)
+    function openConfirm(actionType) {
+      pendingConfirmAction = actionType;
+      document.getElementById("default-actions").classList.add("hidden");
+      const confirmBar = document.getElementById("confirm-bar");
+      const label = document.getElementById("confirm-label");
+      const totalCount = getAllItems().length;
+      label.textContent = actionType === "defaults"
+        ? "Reset to green-highlighted (#1–27)?"
+        : `Uncheck all ${totalCount} titles?`;
+      confirmBar.classList.remove("hidden");
+      confirmBar.classList.add("flex");
+    }
+
+    function closeConfirm() {
+      pendingConfirmAction = null;
+      const confirmBar = document.getElementById("confirm-bar");
+      confirmBar.classList.add("hidden");
+      confirmBar.classList.remove("flex");
+      document.getElementById("default-actions").classList.remove("hidden");
+    }
+
+    function executeConfirm() {
+      if (pendingConfirmAction === "defaults") {
+        watchedSet = new Set(DEFAULT_WATCHED_IDS);
+      } else if (pendingConfirmAction === "clear") {
+        watchedSet.clear();
+      }
+      saveState();
+      closeConfirm();
+      renderApp();
+    }
+
+    // Badge metadata generator
+    function getTagBadgeHTML(tag) {
+      switch (tag) {
+        case "essential":
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+            ★ Doomsday Essential
+          </span>`;
+        case "helpful":
+          return `<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            Helpful Context
+          </span>`;
+        case "skippable":
+          return `<span class="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded-md bg-slate-800 text-slate-400 border border-slate-700/80">
+            Skippable / Bonus
+          </span>`;
+        case "target":
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-marvel-red/20 text-red-300 border border-marvel-red/50">
+            🎯 Target Event
+          </span>`;
+        case "finale":
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/45">
+            ⚡ Saga Finale
+          </span>`;
+        default:
+          return "";
+      }
+    }
+
+    // Update top progress bars & counts
+    function updateDashboard() {
+      const allItems = getAllItems();
+      const totalTitles = allItems.length;
+      const watchedTotal = allItems.filter((item) => watchedSet.has(item.id)).length;
+      const unwatchedTotal = totalTitles - watchedTotal;
+      const overallPct = totalTitles > 0 ? Math.round((watchedTotal / totalTitles) * 100) : 0;
+
+      // Notebook #1-#70 stats
+      const notebookWatched = DEFAULT_WATCHED_IDS.length
+        ? Array.from({ length: 70 }, (_, i) => i + 1).filter((id) => watchedSet.has(id)).length
+        : 0;
+      const notebookPct = Math.round((notebookWatched / 70) * 100);
+
+      // Doomsday Essentials stats
+      const essentialItems = allItems.filter((item) => item.tag === "essential");
+      const essentialWatched = essentialItems.filter((item) => watchedSet.has(item.id)).length;
+      const essentialTotal = essentialItems.length;
+      const essentialPct = essentialTotal > 0 ? Math.round((essentialWatched / essentialTotal) * 100) : 0;
+
+      document.getElementById("header-count-badge").textContent = `${totalTitles} Total Titles • Notebook #1–#70 + Multiverse`;
+
+      document.getElementById("overall-counter").textContent = `${watchedTotal} / ${totalTitles} (${overallPct}%)`;
+      document.getElementById("overall-bar").style.width = `${overallPct}%`;
+
+      document.getElementById("notebook-counter").textContent = `${notebookWatched} / 70 (${notebookPct}%)`;
+      document.getElementById("notebook-bar").style.width = `${notebookPct}%`;
+
+      document.getElementById("essential-counter").textContent = `${essentialWatched} / ${essentialTotal} Essentials`;
+      document.getElementById("essential-bar").style.width = `${essentialPct}%`;
+
+      // Update filter button counts
+      document.querySelector('[data-filter="all"]').textContent = `All (${totalTitles})`;
+      document.querySelector('[data-filter="unwatched"]').textContent = `Unwatched (${unwatchedTotal})`;
+      document.querySelector('[data-filter="watched"]').textContent = `Watched (${watchedTotal})`;
+      document.querySelector('[data-filter="notebook"]').textContent = `Notebook (${notebookWatched}/70)`;
+      document.querySelector('[data-filter="essentials"]').textContent = `Doomsday Essentials (${essentialWatched}/${essentialTotal})`;
+
+      // Toggle readiness banner
+      const banner = document.getElementById("doomsday-ready-banner");
+      if (essentialTotal > 0 && essentialWatched === essentialTotal) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    // Main Render Function
+    function renderApp() {
+      updateDashboard();
+
+      const container = document.getElementById("phases-container");
+      container.innerHTML = "";
+      let totalVisibleRows = 0;
+
+      getAllSections().forEach((phase) => {
+        const isCollapsed = collapsedPhases.has(phase.id);
+
+        // Apply filter & search
+        const matchingItems = phase.items.filter((item) => {
+          const isWatched = watchedSet.has(item.id);
+          if (currentFilter === "watched" && !isWatched) return false;
+          if (currentFilter === "unwatched" && isWatched) return false;
+          if (currentFilter === "notebook" && phase.category !== "notebook") return false;
+          if (currentFilter === "essentials" && item.tag !== "essential") return false;
+          if (currentFilter === "legacy" && phase.category !== "legacy") return false;
+
+          if (searchQuery) {
+            const haystack = `${item.badge} ${item.title} ${item.date} ${phase.title} ${phase.saga} ${item.tag || ""} ${item.keywords || ""}`.toLowerCase();
+            if (!haystack.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (matchingItems.length === 0) return;
+        totalVisibleRows += matchingItems.length;
+
+        const phaseWatchedCount = phase.items.filter((i) => watchedSet.has(i.id)).length;
+        const isPhaseComplete = phaseWatchedCount === phase.items.length;
+
+        // Section Card
+        const card = document.createElement("section");
+        card.className = `rounded-2xl bg-marvel-card border transition-all overflow-hidden shadow-lg ${
+          isPhaseComplete ? "border-emerald-500/35" : "border-marvel-border"
+        }`;
+
+        // Saga label color
+        let sagaColorClass = "text-cyan-400/90";
+        if (phase.saga.includes("Infinity Saga")) sagaColorClass = "text-amber-400/90";
+        else if (phase.category === "legacy") sagaColorClass = "text-purple-400/90";
+        else if (phase.category === "future") sagaColorClass = "text-rose-400/90";
+        else if (phase.category === "custom") sagaColorClass = "text-emerald-400/90";
+
+        // Phase Header Button
+        const headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.onclick = () => togglePhaseCollapse(phase.id);
+        headerBtn.className = "w-full px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 text-left hover:bg-marvel-cardHover/60 transition cursor-pointer";
+        headerBtn.innerHTML = `
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest ${sagaColorClass}">
+              ${phase.saga}
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+              ${phase.title}
+            </h2>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full border ${
+              isPhaseComplete
+                ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
+                : "bg-slate-800/90 text-slate-300 border-slate-700"
+            }">
+              ${phaseWatchedCount} / ${phase.items.length}
+            </span>
+            <svg
+              class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isCollapsed ? "-rotate-90" : "rotate-0"}"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </div>
+        `;
+        card.appendChild(headerBtn);
+
+        // Phase List Items
+        if (!isCollapsed) {
+          const listDiv = document.createElement("div");
+          listDiv.className = "divide-y divide-marvel-border/70 border-t border-marvel-border/70";
+
+          matchingItems.forEach((item) => {
+            const isChecked = watchedSet.has(item.id);
+            const isTargetOrFinale = item.tag === "target" || item.tag === "finale";
+
+            const rowLabel = document.createElement("label");
+            rowLabel.className = `group flex items-start gap-3.5 p-3.5 sm:px-5 sm:py-3.5 cursor-pointer select-none transition-all duration-200 ${
+              isChecked
+                ? "bg-slate-900/45 opacity-60 hover:opacity-85"
+                : isTargetOrFinale
+                  ? "bg-gradient-to-r from-red-950/25 to-transparent hover:bg-marvel-cardHover"
+                  : "hover:bg-marvel-cardHover"
+            }`;
+
+            // Hidden Native Input
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.checked = isChecked;
+            input.className = "sr-only";
+            input.addEventListener("change", () => toggleItem(item.id));
+
+            // Tactile Checkbox
+            const box = document.createElement("div");
+            box.className = `mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all duration-150 active:scale-90 ${
+              isChecked
+                ? "bg-emerald-500 border-emerald-400 text-slate-950 shadow-sm shadow-emerald-500/30"
+                : "border-slate-600 bg-slate-900/80 group-hover:border-slate-400"
+            }`;
+            box.innerHTML = isChecked
+              ? `<svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                 </svg>`
+              : "";
+
+            // Content Column
+            const content = document.createElement("div");
+            content.className = "flex-1 min-w-0";
+
+            const topRow = document.createElement("div");
+            topRow.className = "flex flex-wrap items-center gap-2";
+
+            // Entry Badge Pill (#1..#70, FOX, SONY, P7, 1-SHOT, DEF, USER)
+            const numBadge = document.createElement("span");
+            numBadge.className = `inline-flex items-center px-2 py-0.5 text-[11px] font-bold rounded-md border ${
+              isChecked
+                ? "bg-emerald-950/70 text-emerald-300 border-emerald-700/50"
+                : "bg-slate-800 text-slate-300 border-slate-700"
+            }`;
+            numBadge.textContent = item.badge;
+
+            // Title Text
+            const titleEl = document.createElement("span");
+            titleEl.className = `text-sm sm:text-[15px] font-bold transition-colors ${
+              isChecked ? "line-through text-slate-400" : "text-slate-100 group-hover:text-white"
+            }`;
+            titleEl.textContent = item.title;
+
+            topRow.appendChild(numBadge);
+            topRow.appendChild(titleEl);
+
+            // Relevance / Milestone Badge
+            if (item.tag) {
+              const badgeWrapper = document.createElement("span");
+              badgeWrapper.innerHTML = getTagBadgeHTML(item.tag);
+              topRow.appendChild(badgeWrapper.firstElementChild);
+            }
+
+            content.appendChild(topRow);
+
+            // Release Date & Optional Note Subtitle
+            const subRow = document.createElement("div");
+            subRow.className = "flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs text-slate-400";
+            subRow.innerHTML = `<span>${item.date}</span>` +
+              (item.note ? `<span class="text-slate-600">•</span><span class="text-slate-400/90 italic">${item.note}</span>` : "");
+
+            content.appendChild(subRow);
+
+            rowLabel.appendChild(input);
+            rowLabel.appendChild(box);
+            rowLabel.appendChild(content);
+
+            // Delete Button for User Custom Items
+            if (item.isCustom) {
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.title = "Remove custom title";
+              delBtn.onclick = (e) => deleteCustomItem(e, item.id);
+              delBtn.className = "ml-auto px-2 py-1 text-xs font-bold text-slate-500 hover:text-red-400 rounded-lg hover:bg-red-950/40 transition cursor-pointer shrink-0";
+              delBtn.textContent = "✕";
+              rowLabel.appendChild(delBtn);
+            }
+
+            listDiv.appendChild(rowLabel);
+          });
+
+          card.appendChild(listDiv);
+        }
+
+        container.appendChild(card);
+      });
+
+      // Toggle Empty State
+      const emptyEl = document.getElementById("empty-state");
+      if (totalVisibleRows === 0) {
+        emptyEl.classList.remove("hidden");
+      } else {
+        emptyEl.classList.add("hidden");
+      }
+    }
+
+    // Boot App
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
